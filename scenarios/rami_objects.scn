@@ -555,7 +555,7 @@
 	</dynamic>
 
 	<!-- Structure 2 -->
-	<!-- <dynamic name="Structure_2" physics="submerged" type="compound">
+	<dynamic name="Structure_2" physics="submerged" type="compound">
 		<external_part name="core" type="model" physics="submerged" buoyant="false">
 			<physical>
 				<mesh filename="$(find rami_competition)/data/main_structure/steel_cylinder.obj" scale="1.0"/>
@@ -813,7 +813,7 @@
 		</external_part>
 
 		<world_transform xyz="15.35 20.5 7.0" rpy="0.0 0.0 0.0"/>
-	</dynamic> -->
+	</dynamic>
 
 	<!-- Bouys -->
 	<!-- Orange - Starting point -->

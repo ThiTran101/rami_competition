@@ -476,10 +476,10 @@
 			</visual>
 			<material name="Rock"/>
 			<look name="orange_dust"/>
-			<mass value="1.0"/>
+			<mass value="0.5"/>
 			<compound_transform xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
 		</external_part>
-		<world_transform rpy="0.0 0.0 1.571" xyz="8.7 20.8 5.0"/>
+		<world_transform rpy="0.0 0.0 1.571" xyz="8.75 20.8 5.0"/>
 	</dynamic>
 
 </scenario>
