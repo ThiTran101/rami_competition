@@ -1,0 +1,485 @@
+<?xml version="1.0"?>
+<scenario>
+
+    <robot name="console_1" fixed="true" self_collisions="false">
+        <base_link name="console_base_1" type="model" physics="submerged">
+            <physical>
+                <mesh filename="$(find rami_competition)/data/manipulation_console/console.obj" scale="1.0"/>
+                <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+            </physical>
+            <visual>
+                <mesh filename="$(find rami_competition)/data/manipulation_console/console.obj" scale="1.0"/>
+                <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+            </visual>
+            <material name="Rock"/>
+            <look name="number_5_rectangle"/>
+        </base_link>
+
+        <link name="valve_1" type="compound" physics="submerged">
+			<external_part name="Part_1" type="model" physics="submerged" buoyant="false">
+				<physical>
+					<mesh filename="$(find rami_competition)/data/manipulation_console/valve/valve_part_1.obj" scale="1.0"/>
+					<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+				</physical>
+				<visual>
+					<mesh filename="$(find rami_competition)/data/manipulation_console/valve/valve_part_1.obj" scale="1.0"/>
+					<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+				</visual>
+				<material name="Rock"/>
+				<look name="orange_dust"/>
+				<compound_transform xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+			</external_part>
+			<external_part name="Part_2" type="model" physics="submerged" buoyant="false">
+				<physical>
+					<mesh filename="$(find rami_competition)/data/manipulation_console/valve/valve_part_2.obj" scale="1.0"/>
+					<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+				</physical>
+				<visual>
+					<mesh filename="$(find rami_competition)/data/manipulation_console/valve/valve_part_2.obj" scale="1.0"/>
+					<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+				</visual>
+				<material name="Rock"/>
+				<look name="orange_dust"/>
+				<compound_transform xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+			</external_part>
+			<external_part name="Part_3" type="model" physics="submerged" buoyant="false">
+				<physical>
+					<mesh filename="$(find rami_competition)/data/manipulation_console/valve/valve_part_3.obj" scale="1.0"/>
+					<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+				</physical>
+				<visual>
+					<mesh filename="$(find rami_competition)/data/manipulation_console/valve/valve_part_3.obj" scale="1.0"/>
+					<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+				</visual>
+				<material name="Rock"/>
+				<look name="orange_dust"/>
+				<compound_transform xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+			</external_part>
+			<external_part name="Part_4" type="model" physics="submerged" buoyant="false">
+				<physical>
+					<mesh filename="$(find rami_competition)/data/manipulation_console/valve/valve_part_4.obj" scale="1.0"/>
+					<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+				</physical>
+				<visual>
+					<mesh filename="$(find rami_competition)/data/manipulation_console/valve/valve_part_4.obj" scale="1.0"/>
+					<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+				</visual>
+				<material name="Rock"/>
+				<look name="orange_dust"/>
+				<compound_transform xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+			</external_part>
+			<external_part name="Part_5" type="model" physics="submerged" buoyant="false">
+				<physical>
+					<mesh filename="$(find rami_competition)/data/manipulation_console/valve/valve_base.obj" scale="1.0"/>
+					<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+				</physical>
+				<visual>
+					<mesh filename="$(find rami_competition)/data/manipulation_console/valve/valve_base.obj" scale="1.0"/>
+					<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+				</visual>
+				<material name="Rock"/>
+				<look name="white"/>
+				<compound_transform xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+			</external_part>
+
+			<external_part name="Part_6" type="model" physics="submerged" buoyant="false">
+				<physical>
+					<mesh filename="$(find rami_competition)/data/manipulation_console/valve/valve_center.obj" scale="1.0"/>
+					<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+				</physical>
+				<visual>
+					<mesh filename="$(find rami_competition)/data/manipulation_console/valve/valve_center.obj" scale="1.0"/>
+					<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+				</visual>
+				<material name="Rock"/>
+				<look name="orange_dust"/>
+				<compound_transform xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+			</external_part>
+
+        </link>
+
+        <joint name="rotate_1" type="revolute">
+            <parent name="console_base_1"/>
+            <child name="valve_1"/>
+            <origin rpy="0.0 0.0 0.0" xyz="-0.25 0.827 -0.4"/>
+            <axis xyz="0.0 0.0 1.0"/>
+            <damping value="4.0"/>
+        </joint>
+        <world_transform rpy="0.0 0.0 0.0" xyz="15.0 20.0 5.75"/>
+    </robot>
+
+    <robot name="console_2" fixed="true" self_collisions="false">
+        <base_link name="console_base_2" type="model" physics="submerged">
+            <physical>
+                <mesh filename="$(find rami_competition)/data/manipulation_console/console.obj" scale="1.0"/>
+                <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+            </physical>
+            <visual>
+                <mesh filename="$(find rami_competition)/data/manipulation_console/console.obj" scale="1.0"/>
+                <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+            </visual>
+            <material name="Rock"/>
+            <look name="number_8_rectangle"/>
+            <world_transform rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+        </base_link>
+
+        <link name="valve_2" type="compound" physics="submerged">
+			<external_part name="Part_1" type="model" physics="submerged" buoyant="false">
+				<physical>
+					<mesh filename="$(find rami_competition)/data/manipulation_console/valve/valve_part_1.obj" scale="1.0"/>
+					<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+				</physical>
+				<visual>
+					<mesh filename="$(find rami_competition)/data/manipulation_console/valve/valve_part_1.obj" scale="1.0"/>
+					<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+				</visual>
+				<material name="Rock"/>
+				<look name="orange_dust"/>
+				<compound_transform xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+			</external_part>
+			<external_part name="Part_2" type="model" physics="submerged" buoyant="false">
+				<physical>
+					<mesh filename="$(find rami_competition)/data/manipulation_console/valve/valve_part_2.obj" scale="1.0"/>
+					<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+				</physical>
+				<visual>
+					<mesh filename="$(find rami_competition)/data/manipulation_console/valve/valve_part_2.obj" scale="1.0"/>
+					<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+				</visual>
+				<material name="Rock"/>
+				<look name="orange_dust"/>
+				<compound_transform xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+			</external_part>
+			<external_part name="Part_3" type="model" physics="submerged" buoyant="false">
+				<physical>
+					<mesh filename="$(find rami_competition)/data/manipulation_console/valve/valve_part_3.obj" scale="1.0"/>
+					<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+				</physical>
+				<visual>
+					<mesh filename="$(find rami_competition)/data/manipulation_console/valve/valve_part_3.obj" scale="1.0"/>
+					<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+				</visual>
+				<material name="Rock"/>
+				<look name="orange_dust"/>
+				<compound_transform xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+			</external_part>
+			<external_part name="Part_4" type="model" physics="submerged" buoyant="false">
+				<physical>
+					<mesh filename="$(find rami_competition)/data/manipulation_console/valve/valve_part_4.obj" scale="1.0"/>
+					<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+				</physical>
+				<visual>
+					<mesh filename="$(find rami_competition)/data/manipulation_console/valve/valve_part_4.obj" scale="1.0"/>
+					<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+				</visual>
+				<material name="Rock"/>
+				<look name="orange_dust"/>
+				<compound_transform xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+			</external_part>
+			
+			<external_part name="Part_5" type="model" physics="submerged" buoyant="false">
+				<physical>
+					<mesh filename="$(find rami_competition)/data/manipulation_console/valve/valve_base.obj" scale="1.0"/>
+					<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+				</physical>
+				<visual>
+					<mesh filename="$(find rami_competition)/data/manipulation_console/valve/valve_base.obj" scale="1.0"/>
+					<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+				</visual>
+				<material name="Rock"/>
+				<look name="white"/>
+				<compound_transform xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+			</external_part>
+
+			<external_part name="Part_6" type="model" physics="submerged" buoyant="false">
+				<physical>
+					<mesh filename="$(find rami_competition)/data/manipulation_console/valve/valve_center.obj" scale="1.0"/>
+					<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+				</physical>
+				<visual>
+					<mesh filename="$(find rami_competition)/data/manipulation_console/valve/valve_center.obj" scale="1.0"/>
+					<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+				</visual>
+				<material name="Rock"/>
+				<look name="orange_dust"/>
+				<compound_transform xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+			</external_part>
+
+        </link>
+
+        <joint name="rotate_2" type="revolute">
+            <parent name="console_base_2"/>
+            <child name="valve_2"/>
+            <origin rpy="0.0 0.0 0.0" xyz="-0.25 0.827 -0.4"/>
+            <axis xyz="0.0 0.0 1.0"/>
+            <damping value="1.0"/>
+        </joint>
+
+        <world_transform rpy="0.0 0.0 3.1415" xyz="8.5 21.0 5.75"/>
+    </robot>
+
+	<!-- Ring pole 1 -->
+    <dynamic name="ring_pole_1" physics="submerged" type="compound">
+		<external_part name="Part1" type="model" physics="submerged" buoyant="false">
+			<physical>
+				<mesh filename="$(find rami_competition)/data/manipulation_console/ring_pole/ringpole_1.obj" scale="1.0"/>
+				<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+			</physical>
+			<visual>
+				<mesh filename="$(find rami_competition)/data/manipulation_console/ring_pole/ringpole_1.obj" scale="1.0"/>
+				<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+			</visual>
+			<material name="Rock"/>
+			<look name="orange_dust"/>
+			<compound_transform xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+		</external_part>
+
+		<external_part name="Part2" type="model" physics="submerged" buoyant="false">
+			<physical>
+				<mesh filename="$(find rami_competition)/data/manipulation_console/ring_pole/ringpole_2.obj" scale="1.0"/>
+				<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+			</physical>
+			<visual>
+				<mesh filename="$(find rami_competition)/data/manipulation_console/ring_pole/ringpole_2.obj" scale="1.0"/>
+				<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+			</visual>
+			<material name="Rock"/>
+			<look name="orange_dust"/>
+			<compound_transform xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+		</external_part>
+
+		<external_part name="Part3" type="model" physics="submerged" buoyant="false">
+			<physical>
+				<mesh filename="$(find rami_competition)/data/manipulation_console/ring_pole/ringpole_3.obj" scale="1.0"/>
+				<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+			</physical>
+			<visual>
+				<mesh filename="$(find rami_competition)/data/manipulation_console/ring_pole/ringpole_3.obj" scale="1.0"/>
+				<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+			</visual>
+			<material name="Rock"/>
+			<look name="orange_dust"/>
+			<compound_transform xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+		</external_part>
+
+		<external_part name="Part4" type="model" physics="submerged" buoyant="false">
+			<physical>
+				<mesh filename="$(find rami_competition)/data/manipulation_console/ring_pole/ringpole_4.obj" scale="1.0"/>
+				<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+			</physical>
+			<visual>
+				<mesh filename="$(find rami_competition)/data/manipulation_console/ring_pole/ringpole_4.obj" scale="1.0"/>
+				<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+			</visual>
+			<material name="Rock"/>
+			<look name="orange_dust"/>
+			<compound_transform xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+		</external_part>
+
+		<external_part name="Part5" type="model" physics="submerged" buoyant="false">
+			<physical>
+				<mesh filename="$(find rami_competition)/data/manipulation_console/ring_pole/ringpole_5.obj" scale="1.0"/>
+				<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+			</physical>
+			<visual>
+				<mesh filename="$(find rami_competition)/data/manipulation_console/ring_pole/ringpole_5.obj" scale="1.0"/>
+				<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+			</visual>
+			<material name="Rock"/>
+			<look name="orange_dust"/>
+			<compound_transform xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+		</external_part>
+
+		<external_part name="Part6" type="model" physics="submerged" buoyant="false">
+			<physical>
+				<mesh filename="$(find rami_competition)/data/manipulation_console/ring_pole/ringpole_6.obj" scale="1.0"/>
+				<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+			</physical>
+			<visual>
+				<mesh filename="$(find rami_competition)/data/manipulation_console/ring_pole/ringpole_6.obj" scale="1.0"/>
+				<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+			</visual>
+			<material name="Rock"/>
+			<look name="orange_dust"/>
+			<compound_transform xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+		</external_part>
+
+		<external_part name="Part7" type="model" physics="submerged" buoyant="false">
+			<physical>
+				<mesh filename="$(find rami_competition)/data/manipulation_console/ring_pole/ringpole_7.obj" scale="1.0"/>
+				<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+			</physical>
+			<visual>
+				<mesh filename="$(find rami_competition)/data/manipulation_console/ring_pole/ringpole_7.obj" scale="1.0"/>
+				<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+			</visual>
+			<material name="Rock"/>
+			<look name="orange_dust"/>
+			<compound_transform xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+		</external_part>
+
+		<external_part name="Part8" type="model" physics="submerged" buoyant="false">
+			<physical>
+				<mesh filename="$(find rami_competition)/data/manipulation_console/ring_pole/ringpole_8.obj" scale="1.0"/>
+				<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+			</physical>
+			<visual>
+				<mesh filename="$(find rami_competition)/data/manipulation_console/ring_pole/ringpole_8.obj" scale="1.0"/>
+				<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+			</visual>
+			<material name="Rock"/>
+			<look name="orange_dust"/>
+			<compound_transform xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+		</external_part>
+
+		<external_part name="Part9" type="model" physics="submerged" buoyant="false">
+			<physical>
+				<mesh filename="$(find rami_competition)/data/manipulation_console/ring_pole/ringpole_base.obj" scale="1.0"/>
+				<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+			</physical>
+			<visual>
+				<mesh filename="$(find rami_competition)/data/manipulation_console/ring_pole/ringpole_base.obj" scale="1.0"/>
+				<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+			</visual>
+			<material name="Rock"/>
+			<look name="orange_dust"/>
+			<mass value="0.5"/>
+			<compound_transform xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+		</external_part>
+		<world_transform rpy="0.0 0.0 -1.571" xyz="14.75 20.25 5.0"/>
+	</dynamic>
+
+    <!-- Ring pole 2 -->
+    <dynamic name="ring_pole_2" physics="submerged" type="compound">
+		<external_part name="Part_1" type="model" physics="submerged" buoyant="false">
+			<physical>
+				<mesh filename="$(find rami_competition)/data/manipulation_console/ring_pole/ringpole_1.obj" scale="1.0"/>
+				<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+			</physical>
+			<visual>
+				<mesh filename="$(find rami_competition)/data/manipulation_console/ring_pole/ringpole_1.obj" scale="1.0"/>
+				<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+			</visual>
+			<material name="Rock"/>
+			<look name="orange_dust"/>
+			<mass value="1.0"/>
+			
+			<compound_transform xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+		</external_part>
+
+		<external_part name="Part_2" type="model" physics="submerged" buoyant="false">
+			<physical>
+				<mesh filename="$(find rami_competition)/data/manipulation_console/ring_pole/ringpole_2.obj" scale="1.0"/>
+				<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+			</physical>
+			<visual>
+				<mesh filename="$(find rami_competition)/data/manipulation_console/ring_pole/ringpole_2.obj" scale="1.0"/>
+				<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+			</visual>
+			<material name="Rock"/>
+			<look name="orange_dust"/>
+			<compound_transform xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+		</external_part>
+
+		<external_part name="Part_3" type="model" physics="submerged" buoyant="false">
+			<physical>
+				<mesh filename="$(find rami_competition)/data/manipulation_console/ring_pole/ringpole_3.obj" scale="1.0"/>
+				<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+			</physical>
+			<visual>
+				<mesh filename="$(find rami_competition)/data/manipulation_console/ring_pole/ringpole_3.obj" scale="1.0"/>
+				<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+			</visual>
+			<material name="Rock"/>
+			<look name="orange_dust"/>
+			<compound_transform xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+		</external_part>
+
+		<external_part name="Part_4" type="model" physics="submerged" buoyant="false">
+			<physical>
+				<mesh filename="$(find rami_competition)/data/manipulation_console/ring_pole/ringpole_4.obj" scale="1.0"/>
+				<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+			</physical>
+			<visual>
+				<mesh filename="$(find rami_competition)/data/manipulation_console/ring_pole/ringpole_4.obj" scale="1.0"/>
+				<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+			</visual>
+			<material name="Rock"/>
+			<look name="orange_dust"/>
+			<compound_transform xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+		</external_part>
+
+		<external_part name="Part5" type="model" physics="submerged" buoyant="false">
+			<physical>
+				<mesh filename="$(find rami_competition)/data/manipulation_console/ring_pole/ringpole_5.obj" scale="1.0"/>
+				<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+			</physical>
+			<visual>
+				<mesh filename="$(find rami_competition)/data/manipulation_console/ring_pole/ringpole_5.obj" scale="1.0"/>
+				<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+			</visual>
+			<material name="Rock"/>
+			<look name="orange_dust"/>
+			<compound_transform xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+		</external_part>
+
+		<external_part name="Part6" type="model" physics="submerged" buoyant="false">
+			<physical>
+				<mesh filename="$(find rami_competition)/data/manipulation_console/ring_pole/ringpole_6.obj" scale="1.0"/>
+				<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+			</physical>
+			<visual>
+				<mesh filename="$(find rami_competition)/data/manipulation_console/ring_pole/ringpole_6.obj" scale="1.0"/>
+				<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+			</visual>
+			<material name="Rock"/>
+			<look name="orange_dust"/>
+			<compound_transform xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+		</external_part>
+
+		<external_part name="Part7" type="model" physics="submerged" buoyant="false">
+			<physical>
+				<mesh filename="$(find rami_competition)/data/manipulation_console/ring_pole/ringpole_7.obj" scale="1.0"/>
+				<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+			</physical>
+			<visual>
+				<mesh filename="$(find rami_competition)/data/manipulation_console/ring_pole/ringpole_7.obj" scale="1.0"/>
+				<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+			</visual>
+			<material name="Rock"/>
+			<look name="orange_dust"/>
+			<compound_transform xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+		</external_part>
+
+		<external_part name="Part8" type="model" physics="submerged" buoyant="false">
+			<physical>
+				<mesh filename="$(find rami_competition)/data/manipulation_console/ring_pole/ringpole_8.obj" scale="1.0"/>
+				<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+			</physical>
+			<visual>
+				<mesh filename="$(find rami_competition)/data/manipulation_console/ring_pole/ringpole_8.obj" scale="1.0"/>
+				<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+			</visual>
+			<material name="Rock"/>
+			<look name="orange_dust"/>
+			<compound_transform xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+		</external_part>
+
+		<external_part name="Part9" type="model" physics="submerged" buoyant="false">
+			<physical>
+				<mesh filename="$(find rami_competition)/data/manipulation_console/ring_pole/ringpole_base.obj" scale="1.0"/>
+				<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+			</physical>
+			<visual>
+				<mesh filename="$(find rami_competition)/data/manipulation_console/ring_pole/ringpole_base.obj" scale="1.0"/>
+				<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+			</visual>
+			<material name="Rock"/>
+			<look name="orange_dust"/>
+			<mass value="1.0"/>
+			<compound_transform xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+		</external_part>
+		<world_transform rpy="0.0 0.0 1.571" xyz="8.7 20.8 5.0"/>
+	</dynamic>
+
+</scenario>

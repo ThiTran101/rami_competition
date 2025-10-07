@@ -1,0 +1,19 @@
+<launch>
+    <!-- Configurable arguments -->
+    <arg name="enable_gui" default="true"/>
+    <arg name="enable_rviz" default="true"/>
+
+    <!-- Simulation parameters -->
+    <arg name="simulation_data" value="$(find minigirona_stonefish)/data"/>
+    <arg name="scenario_description" 
+        value="$(find rami_competition)/scenarios/hello_world.scn"/>
+    <arg name="simulation_rate" value="200.0"/>
+    <arg name="graphics_resolution" value="1000 800"/>
+    <arg name="graphics_quality" value="high"/>
+    <!-- Run Simulator -->
+    <node name="stonefish_simulator" pkg="stonefish_ros" type="parsed_simulator"
+        args="$(arg simulation_data) $(arg scenario_description)
+                $(arg simulation_rate) $(arg graphics_resolution) 
+                $(arg graphics_quality)">
+    </node> 
+</launch>

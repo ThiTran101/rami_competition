@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<scenario>
+  <environment>
+    <ned latitude="20.0" longitude="50.0"/>
+    <ocean/>
+    <atmosphere>
+      <sun azimuth="20.0" elevation="30.0"/>
+    </atmosphere>
+  </environment>
+
+  <materials>
+    <material name="concrete" density="800.0" restitution="0.7"/>
+    <material name="steel"    density="7980.0" restitution="0.9"/>
+    <friction_table>
+      <friction material1="concrete" material2="concrete" static="0.9" dynamic="0.8"/>
+      <friction material1="steel"    material2="steel"    static="0.5" dynamic="0.2"/>
+      <friction material1="concrete" material2="steel"    static="0.7" dynamic="0.5"/>
+    </friction_table>
+  </materials>
+
+  <looks>
+    <!-- <look name="blue" color="0.0 0.0 1.0" roughness="0.2" metalness="0.5"/> -->
+    <look name="blue" rgb="0.0 0.0 1.0" roughness="0.3"/>
+    <!-- <look name="red"  color="1.0 0.0 0.0" roughness="0.1" metalness="0.0"/> -->
+    <look name="red" rgb="1.0 0.0 0.0" roughness="0.3"/>
+  </looks>
+
+  <robot name="my_auv" fixed="false" self_collisions="false">
+    <base_link name="base_link" type="cylinder" physics="surface" buoyant="true">
+      <dimensions radius="0.5" height="1.2"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <material name="concrete"/>
+      <look name="blue"/>
+      <inertial>
+        <mass value="50.0"/>
+        <inertia ixx="10" iyy="10" izz="10" ixy="0" ixz="0" iyz="0"/>
+      </inertial>
+    </base_link>
+
+    <sensor name="odom" type="odometry" rate="30">
+      <link name="base_link"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <ros_topic value="/my_auv/odom"/>
+    </sensor>
+
+    <world_transform xyz="2 0 1.2" rpy="0 0 0"/>
+  </robot>
+</scenario>
+
